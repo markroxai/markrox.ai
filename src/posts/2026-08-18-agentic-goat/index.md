@@ -13,7 +13,7 @@ postimage:
   src: "post.jpg"
   alt: "An isolated agentic AI security laboratory with a circuit-shaped goat, connected tools, memory, documents, and a controlled attacker service."
 featured: true
-pinned: true
+pinned: false
 ---
 
 ## We Need Somewhere Safe to Break Agentic AI

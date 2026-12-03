@@ -15,7 +15,7 @@ postimage:
   src: "post.jpg"
   alt: "Bsides Philly 2025"
 featured: true
-pinned: true
+pinned: false
 ---
 
 # Bsides Philly 2025

@@ -38,7 +38,7 @@ module.exports = {
         twitterUsername: "@markroxai",
         author: "Mark Roxberry",
         keywords: ["roxberry", "journal", "development"],
-        featuredTags: ["AppliedAI", "AI", "architecture", "development", "performance", "OWASP","robotics", "security", "privacy", "apple"],
+        featuredTags: ["AppliedAI", "AI", "architecture", "cybersecurity", "development", "performance", "OWASP","robotics", "security", "privacy", "apple"],
         version: "2025.08.14.01",
     },
     plugins: [

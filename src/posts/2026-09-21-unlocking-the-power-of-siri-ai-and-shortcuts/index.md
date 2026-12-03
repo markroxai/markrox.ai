@@ -13,7 +13,7 @@ postimage:
   src: "post.jpg"
   alt: "A futuristic representation of AI and automation"
 featured: true 
-pinned: true
+pinned: false
 
 ---
 ## The Idea: Siri as Your Proactive Assistant

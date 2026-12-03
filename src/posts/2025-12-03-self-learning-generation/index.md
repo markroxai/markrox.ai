@@ -13,7 +13,7 @@ postimage:
   src: "post.jpg"
   alt: "AI workflow"
 featured: true
-pinned: true
+pinned: false
 ---
 
 ## TL;DR

@@ -13,7 +13,7 @@ postimage:
   src: "post.jpg"
   alt: "Securing Your Data for AI at DAMA Philadelphia, focused on LLM05:2026 data and model poisoning."
 featured: true
-pinned: true
+pinned: false
 
 ---
 ## Data is a behavioral control surface

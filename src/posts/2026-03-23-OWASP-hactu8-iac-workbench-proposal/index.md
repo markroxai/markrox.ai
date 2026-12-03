@@ -13,7 +13,7 @@ postimage:
   src: "post.png"
   alt: "HACTU8 IAC Workbench architecture"
 featured: true
-pinned: true
+pinned: false
 ---
 
 ## Introduction

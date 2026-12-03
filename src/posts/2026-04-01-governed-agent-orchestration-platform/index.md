@@ -13,7 +13,7 @@ postimage:
   src: "post.png"
   alt: "Governed agent orchestration platform with conversational UX, runtime state, and tool integration."
 featured: true
-pinned: true
+pinned: false
 ---
 
 ## Why an Operational Agent Architecture?
