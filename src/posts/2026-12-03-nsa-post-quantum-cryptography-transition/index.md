@@ -20,7 +20,17 @@ An attacker does not need a quantum computer today to make tomorrow's data vulne
 
 That is the practical reason behind the NSA's [call to immediately transition national security systems to post-quantum cryptography (PQC)](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/). The word *immediate* deserves context: it does not mean that a cryptographically relevant quantum computer exists today, or that every organization should replace every encryption algorithm overnight. It means the work of finding vulnerable systems, prioritizing risk, and migrating safely needs to start now.
 
+NSA's [December 2 advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) also raises a procurement question. A device bought today could still be in service when its firmware-signature verification needs to change. If the hardware root of trust cannot support the new signature scheme, the device may need to be replaced. Before buying long-lived equipment, ask the vendor which parts of the firmware verification chain can be upgraded and which require new hardware.
+
 For organizations that have treated PQC as a distant research topic, the latest guidance from NIST and CISA makes it a concrete planning issue. The transition touches applications, networks, devices, certificates, vendors, and data with long confidentiality requirements. It is a modernization program, not a software update with one universal install button.
+
+## Government and industry are aligning
+
+The urgency is not coming from government alone. In a [joint statement](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography), Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle support the U.S. government's guidance to accelerate migration to NIST's PQC standards. The companies say they are working to support organizations and governments implementing the change across the internet.
+
+The [government statement](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) adds another dimension: it says AI companies have disclosed discoveries affecting some cryptography currently in use, but assesses that recent AI advances do **not** present an immediate and widespread threat to that cryptography. It calls for closer coordination to upgrade digital infrastructure as capabilities evolve.
+
+These are related reasons to modernize, not evidence that AI has broken NIST's PQC standards or that a quantum computer can already break widely used public-key cryptography. The joint industry statement also does not specify which products are ready today. Organizations still need product-specific timelines and tested implementations.
 
 ## What is the problem?
 
@@ -48,7 +58,9 @@ PQC uses mathematical approaches designed to resist attacks from both convention
 
 These are standards organizations can begin evaluating and adopting now. The right algorithm and implementation depend on the protocol, use case, product support, and applicable requirements. Do not invent a home-grown "quantum-safe" scheme or swap algorithms without checking interoperability and vendor guidance.
 
-NIST's October 2026 [transition report](https://csrc.nist.gov/pubs/ir/8547/final) describes how federal systems are to move away from vulnerable algorithms. It sets 2035 as the broad federal transition target, with earlier milestones for high-value systems: 2030 for key establishment and 2031 for digital signatures. Those dates are federal requirements, not a single deadline imposed on every private organization. Still, federal suppliers and organizations with long-lived sensitive data have good reason to plan against the same direction of travel.
+The broad federal migration target remains 2035 under [National Security Memorandum 10](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography). For federal systems outside the National Security Systems (NSS) framework, [Executive Order 14412](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/) and [OMB Memorandum M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf) set an accelerated schedule for high-value assets, high-impact systems, and other priority systems. The milestones are December 31, 2030, for key establishment and December 31, 2031, for digital signatures. NIST's October 2026 [transition report](https://csrc.nist.gov/pubs/ir/8547/final) explains the standards transition that supports those milestones.
+
+NSS follow CNSS Policy 15 and the [NSA's Commercial National Security Algorithm Suite 2.0 (CNSA 2.0) guidance](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF). CNSA 2.0 requirements apply to new NSS acquisitions starting January 1, 2027. Equipment and services that cannot support CNSA 2.0 must be phased out by December 31, 2030, and use of the suite is required by December 31, 2031, subject to applicable exceptions. Federal suppliers should check which requirements apply to their products and contracts. Other organizations can use the milestones to inform their own risk-based planning.
 
 ## What organizations can start now
 
@@ -108,12 +120,14 @@ flowchart TD
 
 The NSA's call is a useful reminder that cryptographic migration has a long runway, but it should not be mistaken for proof that quantum computers can break today's systems right now. NIST's standards are available; the slow part is discovering where cryptography lives, deciding what to move first, coordinating vendors, and testing changes without disrupting essential services.
 
-Start with three questions: **Where do we use quantum-vulnerable public-key cryptography? Which data must remain confidential the longest? Which systems or vendors will take the longest to change?** Those answers are enough to turn an abstract future threat into a prioritized plan that can start this quarter.
+Start with three questions: **Where do we use quantum-vulnerable public-key cryptography? Which data must remain confidential the longest? Which systems or vendors will take the longest to change, including devices whose firmware verification may require a hardware replacement?** Those answers are enough to turn an abstract future threat into a prioritized plan that can start this quarter.
 
 ## References
 
 - [NSA: Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+- [Joint industry statement on post-quantum cryptography](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)
 - [Sky News: "Do not ignore this": firms told to urgently upgrade encryption over threats](https://news.sky.com/story/ai-latest-do-not-ignore-this-firms-told-to-urgently-upgrade-encryption-over-threats-13619463)
+- [CISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)
 - [NIST: Report Provides Guidelines for Transition to Post-Quantum Cryptography Standards](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography)
 - [NIST IR 8547: Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final)
 - [NIST: First Three Finalized Post-Quantum Cryptography Standards](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)
