@@ -303,6 +303,12 @@ a {
     color: azure;
 }
 
+.header-menu-item,
+.tag-search .category-item,
+.tag-search .tagList li {
+    color: white;
+}
+
 .header-menu-item.active,
 .category-item.active {
     font-weight: bold;
