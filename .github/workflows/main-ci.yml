@@ -28,7 +28,7 @@ jobs:
 
       - name: create CNAME file # remove files.
         run: |
-          echo "markrox.dev" > CNAME
+          echo "markrox.ai" > CNAME
           
       - name: checkout main  branch #checkout main  branch into temp folder.
         uses: actions/checkout@v4
@@ -36,6 +36,11 @@ jobs:
           ref: main
           path: temp
           persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: temp/.nvmrc
           
       - name: Cache node modules
         uses: actions/cache@v4
@@ -68,11 +73,15 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-public-gatsby
           
-      - name: run npm install and build # go to temp folder and run npm build to create files.
+      - name: Install dependencies and build
+        working-directory: temp
+        env:
+          PUPPETEER_CACHE_DIR: ${{ runner.temp }}/puppeteer-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          cd temp
-          npm install
-          npm run build:incremental
+          PUPPETEER_SKIP_DOWNLOAD=true npm ci
+          ./node_modules/.bin/puppeteer browsers install chrome
+          node -e "require('fs').accessSync(require('puppeteer').executablePath(), require('fs').constants.X_OK)"
+          npm run build
 
       - name: move files # move the dist files into root dir and remove others.
         if: ${{ success() }}
@@ -95,4 +104,3 @@ jobs:
           branch: gh-pages
           github_token: ${{ secrets.GITHUB_TOKEN }}
           force: true
-
