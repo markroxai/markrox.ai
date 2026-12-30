@@ -19,7 +19,9 @@ const Header = () => {
         <header>
             <div className="top-nav sub-header">
                 <div className="leftSide">
-                    <Link to="/" className="title" activeClassName="active">MARKROX.DEV™<span>Technology, Innovation, & Insight by Mark Roxberry</span>
+                    <Link to="/" className="title" activeClassName="active">
+                        # MARKROX.AI
+                        <span></span>
                         {/* <StaticImage
                             layout="fixed"
                             width={200}
@@ -40,14 +42,17 @@ const Header = () => {
 
                 <ul className="menu">
                     <li>
-                        <Link to="/about" className="header-menu-item" activeClassName="active">About Me</Link>
+                        <Link to="/tags/appliedai" className="header-menu-item" activeClassName="active">Applied AI</Link>
                     </li>
                     <li>
                         <Link to="/projects" className="header-menu-item" activeClassName="active">Projects</Link>
                     </li>
                     <li>
-                        <Link to="/contact" className="header-menu-item" activeClassName="active">Contact</Link>
+                        <Link to="/about" className="header-menu-item" activeClassName="active">About Me</Link>
                     </li>
+                    {/* <li>
+                        <Link to="/contact" className="header-menu-item" activeClassName="active">Contact</Link>
+                    </li> */}
                 </ul>
 
             </div>
