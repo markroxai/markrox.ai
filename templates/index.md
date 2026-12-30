@@ -2,17 +2,18 @@
 layout: post
 title: {{title}}
 subtitle: "Quote - Author"
-comments: true|false
+comments: true
 date: {{postDate}}
 author: Mark Roxberry
-excerpt: Excerpt to show on the frontpage
+excerpt: {{Excerpt to show on the frontpage}}
 tags: []
 categories:
   - 
 postimage:
   src: "post.png"
-  alt: 
-featured: true|false 
+  alt: {{describe blog post}}
+featured: true
+pinned: false
 
 ---
 ## {{header1}}
