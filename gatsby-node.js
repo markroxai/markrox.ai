@@ -126,7 +126,7 @@ module.exports.createPages = async ({ graphql, actions, reporter }) => {
   // Make tag pages
   tags.forEach(tag => {
     createPage({
-      path: `/tags/${_.kebabCase(tag.fieldValue)}/`,
+      path: `/tags/${tag.fieldValue.toLowerCase().replace(/\s+/g, '-')}/`,
       component: tagTemplate,
       context: {
         tag: tag.fieldValue,
@@ -154,4 +154,15 @@ module.exports.createPages = async ({ graphql, actions, reporter }) => {
       },
     })
   })
+}
+
+// Ensure pinned frontmatter is defined in the GraphQL schema so
+// filtering by `frontmatter.pinned` won't cause GraphQLErrors
+module.exports.createSchemaCustomization = ({ actions }) => {
+  const { createTypes } = actions
+  createTypes(`
+    type MarkdownRemarkFrontmatter {
+      pinned: Boolean
+    }
+  `)
 }

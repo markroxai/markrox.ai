@@ -1,3 +1,5 @@
+
+@use "sass:color" as color;
 // Removed deprecated @import for Google Fonts. Use <link> in HTML instead.
 
 
@@ -8,6 +10,7 @@ $steelblue: #2B3856;
 $bluegray: #677492;
 $cinnabar: rgba(231, 76, 60, 1);
 $glacialblue: rgba(54, 139, 193, 1);
+$darkturquoise: rgba(5,132,144,1);
 $gray-dark: rgb(40,40,40);
 $new-year-gold: rgb(252,194,0);
 $new-year-gold-disclaimer: rgb(207,181,59);
@@ -15,7 +18,7 @@ $kelley-green: rgb(76,187,23);
 $christmas-green: #00873E;
 $gray-dark-transparent: rgba(40,40,40, .8);
 $gray: #798088;
-$white-faded: fade(white, 80%);
+$white-faded: color.adjust(white, $alpha: .8);
 $white: white;
 $gray-light: rgb(179, 179, 179);
 $black: black;
@@ -31,6 +34,8 @@ $pennstateblue: #1E407C;
 $pennstatenavy: #001E44;
 $pennstatesky:  #009CDE;
 
+$hactu8: #203445;
+$hactu8-link: #73A6DE;
 // Penn State Theme
 // $brand-header-background: $pennstateblue; // $default-contrast
 // $brand-body-background: $pennstatenavy;  // $default
@@ -52,12 +57,13 @@ $brand-header-background: $default-contrast;
 $brand-body-background: $default;
 $brand-overlay: $default-contrast;
 $brand-primary: $white;
-$brand-links: $pennstatesky;
+$brand-links: $hactu8-link;
 $brand-primary-banner: $white;
 $brand-navbar: $default;
-$brand-disclaimer: $glacialblue; // highlight
+$brand-disclaimer: $hactu8; // highlight
 $brand-font: 'Roboto'; // 'Raleway';
 $brand-heading-font: 'Questrial';
+$brand-accent: $hactu8-link;
 
 $disclaimer-color: $white;
 $sidebar-background: linear-gradient(to right, $default, $default-contrast);

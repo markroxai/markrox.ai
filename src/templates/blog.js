@@ -12,22 +12,16 @@ const Blog = (props) => {
     const post = props.data.markdownRemark
     const postImage = post.frontmatter.postimage
     // const seoImage = null;
-    const seoImage = postImage && postImage.src
-        ? postImage.src.childImageSharp.resize
-        : null
-    const pathName = props.location.pathname
-
     return (
 
         <Layout>
-            <Seo
-                title={post.frontmatter.title}
-                description={post.frontmatter.description || post.excerpt}
-                image={seoImage}
-                pathname={pathName}>
-            </Seo>
             <section>
-                <h1 className="postTitle">{post.frontmatter.title}</h1>
+                <h1 className="postTitle">
+                    {post.frontmatter.title}
+                    {post.frontmatter.pinned && (
+                        <span className="pinnedBadge">Pinned</span>
+                    )}
+                </h1>
                 <div className="postedInfo">posted on {post.frontmatter.date}  | tags: [ <TagList tags={post.frontmatter.tags} /> ]</div>
                 {/* by {post.frontmatter.author}</div> */}
 
@@ -53,6 +47,7 @@ const Blog = (props) => {
 
                 }
                 <div className="blogBody" dangerouslySetInnerHTML={{ __html: post.html }}></div>
+
                 <AmazonSiteStripe
                     amazonProducts={amazonProducts}
                     layout="horizontal"
@@ -77,6 +72,7 @@ export const query = graphql`
             date(formatString: "LL")
             author
             featured
+            pinned
             tags
             postimage
             {
@@ -104,3 +100,20 @@ export const query = graphql`
 `
 
 export default Blog
+
+export const Head = ({ data, location }) => {
+    const post = data.markdownRemark
+    const postImage = post.frontmatter.postimage
+    const seoImage = postImage && postImage.src
+        ? postImage.src.childImageSharp.resize
+        : null
+
+    return (
+        <Seo
+            title={post.frontmatter.title}
+            description={post.frontmatter.description || post.excerpt}
+            image={seoImage}
+            pathname={location.pathname}
+        />
+    )
+}
