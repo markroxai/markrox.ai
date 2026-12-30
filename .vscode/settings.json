@@ -1,19 +1,5 @@
 {
     "todo-tree.tree.scanMode": "workspace",
-    "workbench.colorCustomizations": {
-        "statusBar.background": "#009cde",
-        "statusBar.foreground": "#e7e7e7",
-        "statusBarItem.hoverBackground": "#12b9ff",
-        "titleBar.activeBackground": "#009cde",
-        "titleBar.activeForeground": "#e7e7e7",
-        "titleBar.inactiveBackground": "#009cde99",
-        "titleBar.inactiveForeground": "#e7e7e799",
-        "sash.hoverBorder": "#12b9ff",
-        "statusBarItem.remoteBackground": "#009cde",
-        "statusBarItem.remoteForeground": "#e7e7e7",
-        "commandCenter.border": "#e7e7e799"
-    },
-    "peacock.color": "#009cde",
     "cSpell.words": [
         "Microservices",
         "postimage",
@@ -35,5 +21,6 @@
     ],
     "favorites.currentGroup": "Default",
     "favorites.sortOrder": "ASC",
-    "vscode-journal-view.expanded": false
+    "vscode-journal-view.expanded": false,
+    "peacock.color": "#42b883",
 }
