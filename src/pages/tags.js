@@ -1,29 +1,24 @@
 import React from "react"
 import PropTypes from "prop-types"
+import { Link, graphql } from "gatsby"
 
 // Utilities
-import kebabCase from "lodash/kebabCase"
+const tagSlug = (tag) => tag.toLowerCase().replace(/\s+/g, '-')
 
-// Components
-import { Helmet } from "react-helmet"
-import { Link, graphql } from "gatsby"
+
 
 const TagsPage = ({
   data: {
     allMarkdownRemark: { group },
-    site: {
-      siteMetadata: { title },
-    },
   },
 }) => (
   <div>
-    <Helmet title={title} />
     <div>
       <h1>Tags</h1>
       <ul>
         {group.map((tag, i) => (
           <li key={tag.fieldValue + i.toString()}>
-            <Link to={`/tags/${kebabCase(tag.fieldValue)}/`}>
+            <Link to={`/tags/${tagSlug(tag.fieldValue)}/`}>
               {tag.fieldValue} ({tag.totalCount})
             </Link>
           </li>
@@ -52,6 +47,8 @@ TagsPage.propTypes = {
 }
 
 export default TagsPage
+
+export const Head = ({ data }) => <title>{data.site.siteMetadata.title}</title>
 
 export const pageQuery = graphql`
   query {
